@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "aoc": "src/cli.ts",
+    "aoc": "bun src/cli.ts",
     "typecheck": "bun check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
