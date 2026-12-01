@@ -1,14 +1,14 @@
-export const dayTemplate = `import type { Solution } from "@/lib/types.ts";
+export const dayTemplate = `import type { Answer } from "@/lib/types.ts";
 
-const parse = (input: string) => input.split("\\n");
+export const parse = (input: string) => input.split("\\n");
 
-export const part1: Solution = (input) => {
-  const lines = parse(input);
+type Input = ReturnType<typeof parse>;
+
+export const part1 = (input: Input): Answer => {
   return 0;
 };
 
-export const part2: Solution = (input) => {
-  const lines = parse(input);
+export const part2 = (input: Input): Answer => {
   return 0;
 };
 `;
