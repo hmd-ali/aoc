@@ -55,7 +55,15 @@ async function run() {
     process.exit(1);
   }
   const mod = (await import(dayFile)) as DayModule;
-  const input = await getInput(year, day, { example: values.example });
+  const raw = await getInput(year, day, { example: values.example });
+
+  let input: unknown = raw;
+  if (mod.parse) {
+    const t = performance.now();
+    input = mod.parse(raw);
+    console.log(`Parse:   ${(performance.now() - t).toFixed(2)}ms`);
+  }
+
   const parts = values.part
     ? [Number(values.part) as 1 | 2]
     : ([1, 2] as const);

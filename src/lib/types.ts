@@ -1,7 +1,8 @@
 export type Answer = string | number | bigint;
-export type Solution = (input: string) => Answer | Promise<Answer>;
+export type Solution<T = string> = (input: T) => Answer | Promise<Answer>;
 
-export type DayModule = {
-  part1?: Solution;
-  part2?: Solution;
-};
+export interface DayModule<T = unknown> {
+  parse?: (raw: string) => T;
+  part1?: Solution<T>;
+  part2?: Solution<T>;
+}
