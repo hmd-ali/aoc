@@ -1,13 +1,13 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
-export const parse = (input: string) => input.split("\n").map(parseConnection);
+export const parse = (input: string) => input.split('\n').map(parseConnection);
 
 type Input = ReturnType<typeof parse>;
 type Graph = Map<string, Set<string>>;
 
 const parseConnection = (connection: string): [string, string[]] => {
-  const [left, right] = connection.split("-");
-  return [left, right.split(",")];
+  const [left, right] = connection.split('-');
+  return [left, right.split(',')];
 };
 
 const buildGraph = (input: Input): Graph => {
@@ -88,9 +88,9 @@ export const part1 = (input: Input): Answer => {
 type Point = [number, number];
 
 const TARGETS: Record<string, Point> = {
-  "1": [47, 30],
-  "2": [29, 59],
-  "3": [56, 35],
+  '1': [47, 30],
+  '2': [29, 59],
+  '3': [56, 35],
 };
 
 // 8 possible ways to flip and rotate a grid
@@ -110,25 +110,25 @@ export const part2 = (input: Input): Answer => {
   const { positions } = layout(input);
 
   for (const transform of transforms) {
-    const [tx, ty] = transform(positions.get("1")!);
-    const dx = TARGETS["1"][0] - tx;
-    const dy = TARGETS["1"][1] - ty;
+    const [tx, ty] = transform(positions.get('1')!);
+    const dx = TARGETS['1'][0] - tx;
+    const dy = TARGETS['1'][1] - ty;
 
     const place = (id: string): Point => {
       const [x, y] = transform(positions.get(id)!);
       return [x + dx, y + dy];
     };
 
-    const matches = ["2", "3"].every((id) => {
+    const matches = ['2', '3'].every((id) => {
       const [x, y] = place(id);
       return x === TARGETS[id][0] && y === TARGETS[id][1];
     });
 
     if (matches) {
-      const [x, y] = place("2026");
+      const [x, y] = place('2026');
       return `${x},${y}`;
     }
   }
 
-  throw new Error("No orientation matches lights 1, 2 and 3");
+  throw new Error('No orientation matches lights 1, 2 and 3');
 };

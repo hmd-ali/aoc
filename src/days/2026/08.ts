@@ -1,7 +1,7 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
 export const parse = (input: string) =>
-  input.split("\n").map((line) => line.split(": ")[1]);
+  input.split('\n').map((line) => line.split(': ')[1]);
 
 type Input = ReturnType<typeof parse>;
 
@@ -17,7 +17,7 @@ const getNthLetter = (input: string, n: number): string => {
 };
 
 const solve = (seed: string, start: number, len: number) => {
-  let result = "";
+  let result = '';
   for (let p = start; p < start + len; p++) {
     result += getNthLetter(seed, p);
   }

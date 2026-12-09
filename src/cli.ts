@@ -1,17 +1,17 @@
-import { join } from "node:path";
-import { parseArgs } from "node:util";
-import { getInput, inputPath, pad, submit } from "@/lib/aoc.ts";
-import { dayTemplate } from "@/lib/template.ts";
-import type { DayModule } from "@/lib/types.ts";
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { getInput, inputPath, pad, submit } from '@/lib/aoc.ts';
+import { dayTemplate } from '@/lib/template.ts';
+import type { DayModule } from '@/lib/types.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    year: { type: "string", short: "y" },
-    part: { type: "string", short: "p" },
-    example: { type: "boolean", short: "e" },
-    submit: { type: "boolean", short: "s" },
-    force: { type: "boolean", short: "f" },
+    year: { type: 'string', short: 'y' },
+    part: { type: 'string', short: 'p' },
+    example: { type: 'boolean', short: 'e' },
+    submit: { type: 'boolean', short: 's' },
+    force: { type: 'boolean', short: 'f' },
   },
 });
 
@@ -25,7 +25,7 @@ if (!Number.isInteger(day) || day < 1 || day > 25) {
   process.exit(1);
 }
 
-const dayFile = join(import.meta.dir, "days", String(year), `${pad(day)}.ts`);
+const dayFile = join(import.meta.dir, 'days', String(year), `${pad(day)}.ts`);
 
 async function create() {
   const solution = Bun.file(dayFile);
@@ -37,7 +37,7 @@ async function create() {
   }
 
   const example = Bun.file(inputPath(year, day, true));
-  if (!(await example.exists())) await Bun.write(example, "");
+  if (!(await example.exists())) await Bun.write(example, '');
 
   try {
     await getInput(year, day, { force: values.force });
@@ -50,7 +50,7 @@ async function create() {
 async function run() {
   if (!(await Bun.file(dayFile).exists())) {
     console.error(
-      `No solution at ${dayFile}. Run: bun aoc new ${day} -y ${year}`,
+      `No solution at ${dayFile}. Run: bun aoc new ${day} -y ${year}`
     );
     process.exit(1);
   }
@@ -81,11 +81,11 @@ async function run() {
 
     if (values.submit) {
       if (values.example) {
-        console.log("Skipping submit: running on example input");
+        console.log('Skipping submit: running on example input');
         continue;
       }
       const res = await submit(year, day, p, answer);
-      console.log(`${res.ok ? "Correct" : "Rejected"}: ${res.message}`);
+      console.log(`${res.ok ? 'Correct' : 'Rejected'}: ${res.message}`);
       if (res.ok) continue;
       break; // don't hammer AoC after a wrong answer or a cooldown
     }
@@ -93,14 +93,14 @@ async function run() {
 }
 
 switch (command) {
-  case "new":
+  case 'new':
     await create();
     break;
-  case "input":
+  case 'input':
     await getInput(year, day, { force: true });
     console.log(`Saved: ${inputPath(year, day)}`);
     break;
-  case "run":
+  case 'run':
     await run();
     break;
   default:

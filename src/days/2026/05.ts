@@ -1,6 +1,6 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
-export const parse = (input: string) => input.split("\n").join("").split(" ");
+export const parse = (input: string) => input.split('\n').join('').split(' ');
 
 const REGEX = {
   BACKSPACE: /\[bksp\]/,
@@ -25,17 +25,17 @@ const handleButton: ButtonHandler = (button) => {
     const [, first, second] = match;
 
     switch (key) {
-      case "BACKSPACE":
+      case 'BACKSPACE':
         return (n) => Math.floor(n / 10);
-      case "OCTAL":
+      case 'OCTAL':
         return (n) => parseInt(n.toString(8), 10);
-      case "APPEND":
+      case 'APPEND':
         return (n) => Number(`${n}${first}`);
-      case "MULT":
+      case 'MULT':
         return (n) => n * Number(first);
-      case "DIV":
+      case 'DIV':
         return (n) => Math.floor(n / Number(first));
-      case "REPLACE":
+      case 'REPLACE':
         return (n) => Number(String(n).replaceAll(first, second));
     }
   }
@@ -47,7 +47,7 @@ const solve1 = (
   n: number,
   instructions: Instruction[],
   level = 0,
-  seen: Set<number>,
+  seen: Set<number>
 ) => {
   for (const instruction of instructions) {
     const newN = instruction(n);

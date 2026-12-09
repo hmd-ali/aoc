@@ -1,4 +1,4 @@
-import { defineConfig } from "oxfmt";
+import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
   printWidth: 80,
@@ -6,8 +6,8 @@ export default defineConfig({
   tabWidth: 2,
   semi: true,
   singleQuote: true,
-  trailingComma: "es5",
+  trailingComma: 'es5',
   bracketSpacing: true,
-  arrowParens: "always",
-  ignorePatterns: ["node_modules", "dist", "build", "coverage", ".git"],
+  arrowParens: 'always',
+  ignorePatterns: ['node_modules', 'dist', 'build', 'coverage', '.git'],
 });

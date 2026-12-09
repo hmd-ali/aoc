@@ -1,6 +1,6 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
-const PATTERN = "roygbv";
+const PATTERN = 'roygbv';
 export const parse = (input: string) =>
   [...input].map((c) => PATTERN.indexOf(c));
 

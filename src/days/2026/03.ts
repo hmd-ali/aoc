@@ -1,13 +1,13 @@
-import type { Answer } from "@/lib/types.ts";
-import { mapPoints } from "@/util/map";
+import type { Answer } from '@/lib/types.ts';
+import { mapPoints } from '@/util/map';
 
 const toKey = (x: number, y: number) => y * 100_000 + x;
 
 export const parse = (input: string) => {
   const points = Array.from(
-    mapPoints(input.split("\n"))
-      .filter(({ item }) => item === "#")
-      .map(({ p }) => p),
+    mapPoints(input.split('\n'))
+      .filter(({ item }) => item === '#')
+      .map(({ p }) => p)
   );
   const keys = new Set(points.map(({ x, y }) => toKey(x, y)));
 

@@ -1,15 +1,15 @@
-import { defineConfig } from "oxlint";
+import { defineConfig } from 'oxlint';
 
 export default defineConfig({
   options: {
     typeAware: true,
     typeCheck: true,
   },
-  plugins: ["eslint", "typescript"],
+  plugins: ['eslint', 'typescript'],
   rules: {
-    "prefer-template": "warn",
-    "typescript/no-explicit-any": "error",
-    "prefer-const": "error",
+    'prefer-template': 'warn',
+    'typescript/no-explicit-any': 'error',
+    'prefer-const': 'error',
   },
-  ignorePatterns: ["node_modules", ".git"],
+  ignorePatterns: ['node_modules', '.git'],
 });

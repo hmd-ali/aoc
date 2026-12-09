@@ -1,11 +1,11 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
 type Point = [number, number];
 
 type Eq =
-  | { type: "abs"; x: string; px: number; py: number }
-  | { type: "rel"; x: string; dx: number; dy: number; b: string }
-  | { type: "mid"; x: string; a: string; b: string };
+  | { type: 'abs'; x: string; px: number; py: number }
+  | { type: 'rel'; x: string; dx: number; dy: number; b: string }
+  | { type: 'mid'; x: string; a: string; b: string };
 
 type Input = ReturnType<typeof parse>;
 
@@ -14,13 +14,13 @@ const REL = /^(?<x>\w+) is (?<dx>[+-]\d+),(?<dy>[+-]\d+) from (?<b>\w+)$/;
 const MID = /^(?<x>\w+) is between (?<a>\w+) and (?<b>\w+)$/;
 
 export const parse = (input: string): Eq[] =>
-  input.split("\n").flatMap((raw): Eq[] => {
+  input.split('\n').flatMap((raw): Eq[] => {
     const line = raw.trim();
     {
       const match = ABS.exec(line);
       if (match) {
         const { x, px, py } = match.groups!;
-        return [{ type: "abs", x, px: Number(px), py: Number(py) }];
+        return [{ type: 'abs', x, px: Number(px), py: Number(py) }];
       }
     }
 
@@ -28,21 +28,21 @@ export const parse = (input: string): Eq[] =>
       const match = REL.exec(line);
       if (match) {
         const { x, dx, dy, b } = match.groups!;
-        return [{ type: "rel", x, dx: Number(dx), dy: Number(dy), b }];
+        return [{ type: 'rel', x, dx: Number(dx), dy: Number(dy), b }];
       }
     }
     {
       const match = MID.exec(line);
       if (match) {
         const { x, a, b } = match.groups!;
-        return [{ type: "mid", x, a, b }];
+        return [{ type: 'mid', x, a, b }];
       }
     }
     return [];
   });
 
 const namesOf = (e: Eq): string[] =>
-  e.type === "abs" ? [e.x] : e.type === "rel" ? [e.x, e.b] : [e.x, e.a, e.b];
+  e.type === 'abs' ? [e.x] : e.type === 'rel' ? [e.x, e.b] : [e.x, e.a, e.b];
 
 const propagate = (eqs: Eq[], target: string): Map<string, Point> => {
   const pos = new Map<string, Point>();
@@ -60,18 +60,18 @@ const propagate = (eqs: Eq[], target: string): Map<string, Point> => {
 
     for (const e of eqs) {
       switch (e.type) {
-        case "abs": {
+        case 'abs': {
           set(e.x, [e.px, e.py]);
           break;
         }
-        case "rel": {
+        case 'rel': {
           const x = pos.get(e.x);
           const b = pos.get(e.b);
           if (b) set(e.x, [b[0] + e.dx, b[1] + e.dy]);
           else if (x) set(e.b, [x[0] - e.dx, x[1] - e.dy]);
           break;
         }
-        case "mid": {
+        case 'mid': {
           const x = pos.get(e.x);
           const a = pos.get(e.a);
           const b = pos.get(e.b);
@@ -97,7 +97,7 @@ const propagate = (eqs: Eq[], target: string): Map<string, Point> => {
 const solveSystem = (
   eqs: Eq[],
   pos: Map<string, Point>,
-  target: string,
+  target: string
 ): Point => {
   const comp = new Set<string>([target]);
   const used = new Set<Eq>();
@@ -133,11 +133,11 @@ const solveSystem = (
       }
     };
 
-    if (e.type === "abs") {
+    if (e.type === 'abs') {
       add(e.x, 1);
       row[n] += e.px;
       row[n + 1] += e.py;
-    } else if (e.type === "rel") {
+    } else if (e.type === 'rel') {
       add(e.x, 1);
       add(e.b, -1);
       row[n] += e.dx;
@@ -192,6 +192,6 @@ const solve = (eqs: Eq[], target: string): Point => {
   return pos.get(target) ?? solveSystem(eqs, pos, target);
 };
 
-export const part1 = (input: Input): Answer => solve(input, "SHOVEL").join(",");
+export const part1 = (input: Input): Answer => solve(input, 'SHOVEL').join(',');
 
-export const part2 = (input: Input): Answer => solve(input, "X").join(",");
+export const part2 = (input: Input): Answer => solve(input, 'X').join(',');

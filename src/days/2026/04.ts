@@ -1,6 +1,6 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
-export const parse = (input: string) => input.split("\n");
+export const parse = (input: string) => input.split('\n');
 
 type Input = ReturnType<typeof parse>;
 
@@ -9,7 +9,7 @@ const getMinInstructions = (barcode: string) => {
     for (let j = 0; j < i; j++) {
       let possible: string | null = null;
       for (let k = j; k < barcode.length; k += i) {
-        if (barcode[k] === "?") {
+        if (barcode[k] === '?') {
           continue;
         }
         if (possible === null) {
@@ -29,4 +29,4 @@ export const part1 = (input: Input): Answer =>
   input.reduce((total, barcode) => getMinInstructions(barcode) + total, 0);
 
 export const part2 = (input: Input): Answer =>
-  getMinInstructions(input.join(""));
+  getMinInstructions(input.join(''));

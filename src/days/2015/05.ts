@@ -1,6 +1,6 @@
-import type { Answer } from "@/lib/types.ts";
+import type { Answer } from '@/lib/types.ts';
 
-export const parse = (input: string) => input.split("\n");
+export const parse = (input: string) => input.split('\n');
 
 type Input = ReturnType<typeof parse>;
 
