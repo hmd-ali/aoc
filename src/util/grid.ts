@@ -103,4 +103,18 @@ export class Grid<T> {
       }
     };
   }
+
+  getRow(y: number): T[] | undefined {
+    if (y < 0 || y >= this.grid.length) return undefined;
+    return this.grid[y];
+  }
+
+  getColumn(x: number): T[] | undefined {
+    if (x < 0 || x >= this.getWidth()) return undefined;
+    const column: T[] = [];
+    for (let y = 0; y < this.getHeight(); y++) {
+      column.push(this.grid[y][x]);
+    }
+    return column;
+  }
 }
